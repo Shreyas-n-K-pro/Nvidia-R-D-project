@@ -1,0 +1,54 @@
+{
+  "dataset": "VIRAT Surveillance Video Benchmark",
+  "frame_rate": "5.0 FPS (Native Temporal Decimation)",
+  "num_evaluated_actor_tubes": 48,
+  "scene_distribution": {
+    "VIRAT_parking_active_cars_5fps": 16,
+    "VIRAT_parking_lot_cars_2_5fps": 12,
+    "VIRAT_parking_scene_000203_5fps": 20
+  },
+  "ground_truth_label_counts": {
+    "Running": 2,
+    "Standing": 24,
+    "Walking": 22
+  },
+  "pipelines": {
+    "initial_baseline_k400_probe": {
+      "name": "Initial Baseline Pipeline (DINOv2 + K400 Global Linear Probe)",
+      "input_type": "Whole-frame DINOv2 CLS / Mean Features",
+      "frame_rate": "5 FPS",
+      "top1_accuracy": 66.67,
+      "weighted_f1": 65.22,
+      "macro_f1": 45.41,
+      "macro_precision": 44.44,
+      "macro_recall": 46.46,
+      "compute_per_frame": "~42.6 GMACs",
+      "hardware_pva_compliance": "Exceeds (< 10 GMACs)"
+    },
+    "adapted_baseline_linear_5fps": {
+      "name": "Adapted Baseline Linear Probe (Single-layer Linear on 5 FPS VIRAT)",
+      "input_type": "Temporal Mean Feature per Actor",
+      "frame_rate": "5 FPS",
+      "top1_accuracy": 45.83,
+      "weighted_f1": 42.97,
+      "macro_f1": 30.14,
+      "macro_precision": 31.37,
+      "macro_recall": 32.45,
+      "compute_per_frame": "~42.6 GMACs",
+      "hardware_pva_compliance": "Exceeds (< 10 GMACs)"
+    },
+    "optimized_multimodal_model": {
+      "name": "Optimized Multimodal Model (Shared DINOv2 + Tubelet Pooler + 2-Layer Transformer)",
+      "input_type": "Spatiotemporal Actor Tubelet [T, 384]",
+      "frame_rate": "5 FPS",
+      "validation_protocol": "3-Fold Leave-One-Scene-Out (LOSO)",
+      "top1_accuracy": 70.83,
+      "weighted_f1": 69.16,
+      "macro_f1": 48.19,
+      "macro_precision": 47.32,
+      "macro_recall": 49.49,
+      "compute_per_frame": "~6.8 GMACs (with Token Caching)",
+      "hardware_pva_compliance": "Satisfied (< 10 GMACs)"
+    }
+  }
+}
