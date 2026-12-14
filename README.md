@@ -1,7 +1,7 @@
 # Automotive Surveillance Mode (ASM) - Optimised Multimodal Pipeline
 
 **Problem Statement:** *Develop and Validate Optimised Multimodal Models for Automotive Use Cases*  
-**Collaboration:** KLE Technological University × SAMSUNG (Project SEED - Student Ecosystem for Engineered Data)
+**Collaboration:** KLE Technological University and Nvidia
 
 ---
 
